@@ -118,3 +118,25 @@ haplotype1-0000091: 16382
 haplotype1-0000061: 15088
 haplotype1-0000092: 14867
 ```
+
+## Running RepeatMasker
+
+So getting RepeatMasker installed while not hard is a bit tedious just because you have to download and install various pieces of software and make sure they are all in the right place. The main RepeatMasker code and instructions can be found [here](https://www.repeatmasker.org/RepeatMasker/). It requires:
+
+Unix system with perl 5.8.0 or higher installed
+Python 3 and the h5py python library.
+
+    See https://docs.h5py.org/en/latest/build.html for installation instructions.
+
+Sequence Search Engine
+RepeatMasker uses a sequence search engine to perform it's search for repeats. Currently Cross_Match, RMBlast and WUBlast/ABBlast are supported. You will need to obtain one or the other of these and install them on your system.
+
+    For Cross_Match go to http://www.phrap.org/ You will want to select "Phred/Phrap/Consed" as Cross_Match is part of the Phrap package.
+    For RMBlast ( NCBI Blast modified for use with RepeatMasker/RepeatModeler ) please go to our download page: http://www.repeatmasker.org/rmblast. It is highly recommended to use 2.13.0 or higher.
+    For HMMER please download the v3.2.1 version here: http://hmmer.org/
+    For ABBlast/WUBlast go to [ NOTE: Rights to BLAST 2.0 (WU-BLAST) have been acquired by Advanced Biocomputing, LLC. http://blast.advbiocomp.com/licensing/ RepeatMasker 3.2.8 and above fully support both variants ] 
+
+TRF - Tandem Repeat Finder, G. Benson et al.
+You can obtain a free copy at http://tandem.bu.edu/trf/trf.html. RepeatMasker was developed using TRF version 4.0.9
+Repeat Database
+RepeatMasker can be used with custom libraries, or with Dfam out of the box. Dfam is an open database of transposable element (TE) profile HMM models and consensus sequences. The current release of RepeatMasker is shipped without a database, however a minimal version of Dfam 3.8 ( root partition ) can be downloaded automatically by the configure script. Additional taxa partitions may be downloaded and configured at any time.
