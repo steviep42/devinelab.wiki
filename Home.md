@@ -47,6 +47,8 @@ So I ran into what appears to be a bug which requires me to explicitly name RMBl
 RepeatMasker -e rmblast -pa 110 HG02282.vrk-ps-sseq.asm-hap1.fasta > runner1.log 
 ```
 
+Obviously this can be embedded in say a shell file and submitted for execution to make it immune to disconnects. I didn't go to the trouble of setting up Slurm since I am the only user on the system.
+
 ## Input File
 
 The file itself is HG02282.vrk-ps-sseq.asm-hap1.fasta and has the following characteristics. There are 98 FASTA files contained in this one file.
