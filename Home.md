@@ -12,36 +12,36 @@ I had originally installed RepeatMasker on an Amazon c4.8xlarge machine which wo
 
 So getting RepeatMasker installed while not hard is a bit tedious just because you have to download and install various pieces of software and make sure they are all in the right place. The main RepeatMasker code and instructions can be found [here](https://www.repeatmasker.org/RepeatMasker/). It requires the following. I've put my notes in
 
-1) Unix system with perl 5.8.0 or higher
+### 1) Unix system with perl 5.8.0 or higher
 
 I'm using Ubuntu which already has a valid Perl install
 
-3) Python 3 and the h5py python library  
+### 2) Python 3 and the h5py python library  
 
 So it shows up as python3. You can and should use conda or venv to get your own environment if you like
 Whatever you do you will have to install the h5py package.
 
-4) While RepeatMasker doesn't require BioPython I went ahead and installed it for downstream use with the blasting
+### 3) While RepeatMasker doesn't require BioPython I went ahead and installed it for downstream use with the blasting
 
-5) Sequence Search Engine
+### 4) Sequence Search Engine
 
 I used RMBlast and installed it into /usr/local/rmblast-2.14.1 So then I test ran "blastn" and it complained about
 **libgomp.so.1** missing. No problem, just install **libgomp1**. 
 
-6)  TRF - Tandem Repeat Finder, 
+### 5)  TRF - Tandem Repeat Finder, 
 You can obtain a free copy at http://tandem.bu.edu/trf/trf.html. RepeatMasker was developed using TRF version 4.0.9
 Just plant this in /usr/local/bin
 
-7) Repeat Database
+### 6) Repeat Database
 
 Get a copy of Dfam. It can take a while to download. I expanded it in /usr/local/RepeatMasker/Libraries/famdb where it occupies
 about 67GB of space. Note I did not elect to get additional taxa partitions. 
 
-8) Configuring it
+### 7) Configuring it
 
 This is easy. Just go to /usr/local/RepeatMasker and do **perl configure**. Hopefully it will find everything but you will need to configure a search engine which in this case is RMBlast. After that you should be ready to go.
 
-9) Running it
+### 8) Running it
 
 So I ran into what appears to be a bug which requires me to explicitly name RMBlast as the search engine using the "-e" argument. You shouldn't have to do this since it's configured to use this by default. The bottom line is that I had to so something like this:
 
