@@ -42,7 +42,7 @@ about 67GB of space. Note I did not elect to get additional taxa partitions.
 
 This is easy. Just go to /usr/local/RepeatMasker and do **perl configure**. Hopefully it will find everything but you will need to configure a search engine which in this case is RMBlast. After that you should be ready to go.
 
-### 8) Running it
+### Running RepeatMasker
 
 So I ran into what appears to be a bug which requires me to explicitly name RMBlast as the search engine using the "-e" argument. You shouldn't have to do this since it's configured to use this by default. The bottom line is that I had to so something like this:
 
