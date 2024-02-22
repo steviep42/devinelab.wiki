@@ -18,10 +18,8 @@ I'm using Ubuntu which already has a valid Perl install
 
 #### 2) Python 3 and the h5py python library  
 
-So it shows up as python3. You can and should use conda or venv to get your own environment if you like
-Whatever you do you will have to install the h5py package.
-
-While RepeatMasker doesn't require BioPython I went ahead and installed it for downstream use with the blasting
+So it shows up as python3. You can and should use conda or venv to get your own environment separate from the system python setup. 
+Whatever you do, you will have to install the h5py package which is straightforward. While RepeatMasker doesn't require BioPython I went ahead and installed it for downstream use with the blasting and managing the FASTA files.
 
 #### 4) Sequence Search Engine
 
