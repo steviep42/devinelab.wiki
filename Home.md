@@ -7,6 +7,48 @@ sequences. I'll beautify this later but in the interest of getting down some pra
 
 I had originally installed RepeatMasker on an Amazon c4.8xlarge machine which worked okay for the masking but the job would always die in the ProcessRepeats phase due likely to memory constraints. I then chopped up the large fasta file into individual fastas and attempted to RepeatMask then individually which looks like it would work but noticed that ProcessRepeats doesn't really use multiple CPUs so it's something of a waste to run these jobs sequentially. I could if I wanted to, install slurm and just batch them but decided to go with a c5.18xlarge which should have adequate memory to quickly mask the single file and do the ProcessRepeats. 
 
+
+## Running RepeatMasker
+
+So getting RepeatMasker installed while not hard is a bit tedious just because you have to download and install various pieces of software and make sure they are all in the right place. The main RepeatMasker code and instructions can be found [here](https://www.repeatmasker.org/RepeatMasker/). It requires the following. I've put my notes in
+
+1) Unix system with perl 5.8.0 or higher
+
+I'm using Ubuntu which already has a valid Perl install
+
+3) Python 3 and the h5py python library  
+
+So it shows up as python3. You can and should use conda or venv to get your own environment if you like
+Whatever you do you will have to install the h5py package.
+
+4) While RepeatMasker doesn't require BioPython I went ahead and installed it for downstream use with the blasting
+
+5) Sequence Search Engine
+
+I used RMBlast and installed it into /usr/local/rmblast-2.14.1 So then I test ran "blastn" and it complained about
+**libgomp.so.1** missing. No problem, just install **libgomp1**. 
+
+6)  TRF - Tandem Repeat Finder, 
+You can obtain a free copy at http://tandem.bu.edu/trf/trf.html. RepeatMasker was developed using TRF version 4.0.9
+Just plant this in /usr/local/bin
+
+7) Repeat Database
+
+Get a copy of Dfam. It can take a while to download. I expanded it in /usr/local/RepeatMasker/Libraries/famdb where it occupies
+about 67GB of space. Note I did not elect to get additional taxa partitions. 
+
+8) Configuring it
+
+This is easy. Just go to /usr/local/RepeatMasker and do **perl configure**. Hopefully it will find everything but you will need to configure a search engine which in this case is RMBlast. After that you should be ready to go.
+
+9) Running it
+
+So I ran into what appears to be a bug which requires me to explicitly name RMBlast as the search engine using the "-e" argument. You shouldn't have to do this since it's configured to use this by default. The bottom line is that I had to so something like this:
+
+```
+RepeatMasker -e rmblast -pa 110 HG02282.vrk-ps-sseq.asm-hap1.fasta > runner1.log 
+```
+
 ## Input File
 
 The file itself is HG02282.vrk-ps-sseq.asm-hap1.fasta and has the following characteristics. There are 98 FASTA files contained in this one file.
@@ -117,45 +159,4 @@ haplotype1-0000044: 16390
 haplotype1-0000091: 16382
 haplotype1-0000061: 15088
 haplotype1-0000092: 14867
-```
-
-## Running RepeatMasker
-
-So getting RepeatMasker installed while not hard is a bit tedious just because you have to download and install various pieces of software and make sure they are all in the right place. The main RepeatMasker code and instructions can be found [here](https://www.repeatmasker.org/RepeatMasker/). It requires the following. I've put my notes in
-
-1) Unix system with perl 5.8.0 or higher
-
-I'm using Ubuntu which already has a valid Perl install
-
-3) Python 3 and the h5py python library  
-
-So it shows up as python3. You can and should use conda or venv to get your own environment if you like
-Whatever you do you will have to install the h5py package.
-
-4) While RepeatMasker doesn't require BioPython I went ahead and installed it for downstream use with the blasting
-
-5) Sequence Search Engine
-
-I used RMBlast and installed it into /usr/local/rmblast-2.14.1 So then I test ran "blastn" and it complained about
-**libgomp.so.1** missing. No problem, just install **libgomp1**. 
-
-6)  TRF - Tandem Repeat Finder, 
-You can obtain a free copy at http://tandem.bu.edu/trf/trf.html. RepeatMasker was developed using TRF version 4.0.9
-Just plant this in /usr/local/bin
-
-7) Repeat Database
-
-Get a copy of Dfam. It can take a while to download. I expanded it in /usr/local/RepeatMasker/Libraries/famdb where it occupies
-about 67GB of space. Note I did not elect to get additional taxa partitions. 
-
-8) Configuring it
-
-This is easy. Just go to /usr/local/RepeatMasker and do **perl configure**. Hopefully it will find everything but you will need to configure a search engine which in this case is RMBlast. After that you should be ready to go.
-
-9) Running it
-
-So I ran into what appears to be a bug which requires me to explicitly name RMBlast as the search engine using the "-e" argument. You shouldn't have to do this since it's configured to use this by default. The bottom line is that I had to so something like this:
-
-```
-RepeatMasker -e rmblast -pa 110 HG02282.vrk-ps-sseq.asm-hap1.fasta > runner1.log 
 ```
