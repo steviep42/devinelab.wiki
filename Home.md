@@ -5,8 +5,7 @@ sequences. I'll beautify this later but in the interest of getting down some pra
 
 ## Best Machine Size
 
-I had originally installed RepeatMasker on an Amazon c4.8xlarge machine which worked okay for the masking but the job would always die in the ProcessRepeats phase due likely to memory constraints. I then chopped up the large fasta file into individual fastas and attempted to RepeatMask then individually which looks like it would work but noticed that ProcessRepeats doesn't really use multiple CPUs so it's something of a waste to run these jobs sequentially. I could if I wanted to, install slurm and just batch them but decided to go with a c5.18xlarge which should have adequate memory to quickly mask the single file and do the ProcessRepeats. 
-
+I had originally installed RepeatMasker on an Amazon c4.8xlarge machine which worked okay for the masking but the job would always die in the ProcessRepeats phase due likely to memory constraints. I then chopped up the large fasta file into individual fastas and attempted to RepeatMask then individually which looks like it would work but noticed that ProcessRepeats doesn't really use multiple CPUs so it's something of a waste to run these jobs sequentially. I could if I wanted to, install slurm and just batch them but decided to go with a c5.18xlarge which has 140GB of RAM and 72 CPUs. This should have adequate memory to quickly mask the single file and do the ProcessRepeats without dying.
 
 ## Installing RepeatMasker
 
