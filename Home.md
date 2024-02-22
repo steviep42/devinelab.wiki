@@ -16,7 +16,7 @@ grep -c ">" HG02282.vrk-ps-sseq.asm-hap1.fasta
 98
 ```
 
-So I put together a BioPython script to figure out how many characters each sub FASTA file has
+So I put together a BioPython script called size.oy to figure out how many characters each sub FASTA file has. Here is the result in decreasing size. 
 
 ```
 haplotype1-0000022: 242195854
