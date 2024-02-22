@@ -10,7 +10,7 @@ I had originally installed RepeatMasker on an Amazon c4.8xlarge machine which wo
 
 ## Installing RepeatMasker
 
-So getting RepeatMasker installed while not hard is a bit tedious just because you have to download and install various pieces of software and make sure they are all in the right place. The main RepeatMasker code and instructions can be found [here](https://www.repeatmasker.org/RepeatMasker/). It requires the following. I've put my notes in
+So getting RepeatMasker installed, while not hard, is a bit tedious just because you have to download and install various pieces of software and make sure they are all in the right place. The main RepeatMasker code and instructions can be found [here](https://www.repeatmasker.org/RepeatMasker/). It requires the following. I've put my notes in
 
 #### 1) Unix system with perl 5.8.0 or higher
 
