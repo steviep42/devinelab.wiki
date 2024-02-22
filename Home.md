@@ -121,22 +121,41 @@ haplotype1-0000092: 14867
 
 ## Running RepeatMasker
 
-So getting RepeatMasker installed while not hard is a bit tedious just because you have to download and install various pieces of software and make sure they are all in the right place. The main RepeatMasker code and instructions can be found [here](https://www.repeatmasker.org/RepeatMasker/). It requires:
+So getting RepeatMasker installed while not hard is a bit tedious just because you have to download and install various pieces of software and make sure they are all in the right place. The main RepeatMasker code and instructions can be found [here](https://www.repeatmasker.org/RepeatMasker/). It requires the following. I've put my notes in
 
-Unix system with perl 5.8.0 or higher installed
-Python 3 and the h5py python library.
+1) Unix system with perl 5.8.0 or higher
 
-    See https://docs.h5py.org/en/latest/build.html for installation instructions.
+I'm using Ubuntu which already has a valid Perl install
 
-Sequence Search Engine
-RepeatMasker uses a sequence search engine to perform it's search for repeats. Currently Cross_Match, RMBlast and WUBlast/ABBlast are supported. You will need to obtain one or the other of these and install them on your system.
+3) Python 3 and the h5py python library  
 
-    For Cross_Match go to http://www.phrap.org/ You will want to select "Phred/Phrap/Consed" as Cross_Match is part of the Phrap package.
-    For RMBlast ( NCBI Blast modified for use with RepeatMasker/RepeatModeler ) please go to our download page: http://www.repeatmasker.org/rmblast. It is highly recommended to use 2.13.0 or higher.
-    For HMMER please download the v3.2.1 version here: http://hmmer.org/
-    For ABBlast/WUBlast go to [ NOTE: Rights to BLAST 2.0 (WU-BLAST) have been acquired by Advanced Biocomputing, LLC. http://blast.advbiocomp.com/licensing/ RepeatMasker 3.2.8 and above fully support both variants ] 
+So it shows up as python3. You can and should use conda or venv to get your own environment if you like
+Whatever you do you will have to install the h5py package.
 
-TRF - Tandem Repeat Finder, G. Benson et al.
+4) While RepeatMasker doesn't require BioPython I went ahead and installed it for downstream use with the blasting
+
+5) Sequence Search Engine
+
+I used RMBlast and installed it into /usr/local/rmblast-2.14.1 So then I test ran "blastn" and it complained about
+**libgomp.so.1** missing. No problem, just install **libgomp1**. 
+
+6)  TRF - Tandem Repeat Finder, 
 You can obtain a free copy at http://tandem.bu.edu/trf/trf.html. RepeatMasker was developed using TRF version 4.0.9
-Repeat Database
-RepeatMasker can be used with custom libraries, or with Dfam out of the box. Dfam is an open database of transposable element (TE) profile HMM models and consensus sequences. The current release of RepeatMasker is shipped without a database, however a minimal version of Dfam 3.8 ( root partition ) can be downloaded automatically by the configure script. Additional taxa partitions may be downloaded and configured at any time.
+Just plant this in /usr/local/bin
+
+7) Repeat Database
+
+Get a copy of Dfam. It can take a while to download. I expanded it in /usr/local/RepeatMasker/Libraries/famdb where it occupies
+about 67GB of space. Note I did not elect to get additional taxa partitions. 
+
+8) Configuring it
+
+This is easy. Just go to /usr/local/RepeatMasker and do **perl configure**. Hopefully it will find everything but you will need to configure a search engine which in this case is RMBlast. After that you should be ready to go.
+
+9) Running it
+
+So I ran into what appears to be a bug which requires me to explicitly name RMBlast as the search engine using the "-e" argument. You shouldn't have to do this since it's configured to use this by default. The bottom line is that I had to so something like this:
+
+```
+RepeatMasker -e rmblast -pa 110 HG02282.vrk-ps-sseq.asm-hap1.fasta > runner1.log 
+```
